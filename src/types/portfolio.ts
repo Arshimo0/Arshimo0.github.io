@@ -7,7 +7,7 @@ export interface SocialLinks {
   email: string;
   github: string;
   linkedin: string;
-  /** TODO: Replace placeholder with your Telegram profile URL (e.g. https://t.me/username). */
+  /** TODO: Replace placeholder with your Telegram profile URL (e.g. https://t.me/@your_username). */
   telegram: string;
 }
 

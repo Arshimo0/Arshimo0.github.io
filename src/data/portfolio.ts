@@ -23,8 +23,8 @@ export const portfolioData: PortfolioData = {
       email: 'arshi.mosi@gmail.com',
       github: 'https://github.com/Arshimo0',
       linkedin: 'https://linkedin.com/in/arshia-mosayebi',
-      // TODO: Replace with your Telegram URL (e.g. 'https://t.me/your_username')
-      telegram: 'https://t.me/YOUR_TELEGRAM_HANDLE',
+      // TODO: Replace with your Telegram URL (e.g. 'https://t.me/arshimo0')
+      telegram: 'https://t.me/arshimo0',
     },
   },
 
