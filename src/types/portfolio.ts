@@ -1,19 +1,22 @@
 export interface NavItem {
   label: string;
-  href: `#${string}`;
+  to: string;
 }
 
 export interface SocialLinks {
   email: string;
   github: string;
   linkedin: string;
-  cvUrl: string;
+  /** TODO: Replace placeholder with your Telegram profile URL (e.g. https://t.me/username). */
+  telegram: string;
 }
 
 export interface PersonalInfo {
   name: string;
   initials: string;
+  subtitle: string;
   role: string;
+  affiliation: string;
   location: string;
   statusNote: string;
   summary: string;
@@ -30,6 +33,18 @@ export interface ResearchInterest {
 export interface ResearchSectionData {
   overview: string;
   interests: ResearchInterest[];
+}
+
+export interface ResearchExperienceItem {
+  id: string;
+  title: string;
+  affiliation: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+  tags: string[];
+  /** Optional link to a related project detail page (by slug). */
+  projectSlug?: string;
 }
 
 export interface EducationEntry {
@@ -49,19 +64,25 @@ export interface EducationEntry {
 
 export type ProjectCategory = 'AI / Vision' | 'Systems' | 'Architecture' | 'Security';
 
+export interface ProjectLinks {
+  /** Replace undefined with the live GitHub repository URL when published. */
+  repo?: string;
+  /** Optional link to paper, report, slides, or live demo. */
+  demo?: string;
+}
+
 export interface ProjectItem {
-  id: string;
+  slug: string;
   title: string;
   date: string;
   category: ProjectCategory;
   featured: boolean;
   summary: string;
-  highlights: string[];
+  overview: string;
+  architectureOrApproach: string[];
+  keyHighlights: string[];
   tags: string[];
-  /** Replace undefined with the live GitHub repository URL when published. */
-  repoUrl?: string;
-  /** Optional link to paper, report, slides, or live demo. */
-  demoUrl?: string;
+  links: ProjectLinks;
   /** Set true for your B.Sc. thesis entry when ready. */
   isThesis?: boolean;
 }
@@ -84,12 +105,20 @@ export interface SkillCategory {
   skills: string[];
 }
 
+export interface LanguageEntry {
+  name: string;
+  proficiency: string;
+  note?: string;
+}
+
 export interface PortfolioData {
   personal: PersonalInfo;
   navItems: NavItem[];
   research: ResearchSectionData;
+  researchExperience: ResearchExperienceItem[];
   education: EducationEntry[];
   experience: ExperienceItem[];
   projects: ProjectItem[];
   skills: SkillCategory[];
+  languages: LanguageEntry[];
 }

@@ -2,36 +2,37 @@ import type { PortfolioData } from '@/types/portfolio';
 
 /**
  * Single source of truth for all portfolio content.
- * Edit this file to update copy, links, projects, thesis details, or CV path
+ * Edit this file to update bio, links, projects, CV entries, or thesis details
  * without modifying any UI components.
  */
 export const portfolioData: PortfolioData = {
   personal: {
     name: 'Arshia Mosayebi',
     initials: 'AM',
+    subtitle: 'B.Sc. Computer Engineering, Isfahan University of Technology',
     role: 'Computer Engineering Undergraduate | AI, Computer Vision & Systems Engineering',
+    affiliation: 'Isfahan University of Technology',
     location: 'Isfahan, Iran',
     statusNote: 'B.Sc. Candidate · Expected May 2027',
     summary:
       'Computer Engineering undergraduate at Isfahan University of Technology (Top 20% of cohort) focused on efficient real-time computer vision and reliable systems-level software engineering.',
-    // Place your profile photo at `public/profile.jpg` (falls back to initials if missing)
+    // Profile photo located at `public/profile.jpg` (falls back to AM monogram if missing)
     avatarUrl: '/profile.jpg',
     avatarAlt: 'Portrait of Arshia Mosayebi',
     links: {
       email: 'arshi.mosi@gmail.com',
       github: 'https://github.com/Arshimo0',
       linkedin: 'https://linkedin.com/in/arshia-mosayebi',
-      // Place your compiled PDF at `public/Arshia_Mosayebi_CV.pdf`
-      cvUrl: '/Arshia_Mosayebi_CV.pdf',
+      // TODO: Replace with your Telegram URL (e.g. 'https://t.me/your_username')
+      telegram: 'https://t.me/YOUR_TELEGRAM_HANDLE',
     },
   },
 
   navItems: [
-    { label: 'About', href: '#about' },
-    { label: 'Education', href: '#education' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Skills', href: '#skills' },
+    { label: 'About', to: '/' },
+    { label: 'CV', to: '/cv' },
+    { label: 'Projects', to: '/projects' },
+    { label: 'Experience', to: '/experience' },
   ],
 
   // TODO: Refine your research overview and specific sub-topics as you finalize
@@ -57,6 +58,24 @@ export const portfolioData: PortfolioData = {
       },
     ],
   },
+
+  // TODO: Add your B.Sc. thesis research, lab assistantships, or publications here.
+  researchExperience: [
+    {
+      id: 'yolo-study-research',
+      title: 'Comparative Study of Real-Time Object Detection (YOLOv1–v7)',
+      affiliation: 'Independent Undergraduate Research · IUT',
+      period: 'Apr 2026',
+      summary:
+        'Investigated the architectural evolution of single-stage object detectors from YOLOv1 through YOLOv7, evaluating speed-accuracy trade-offs for real-time visual inference.',
+      highlights: [
+        'Synthesized design changes across detection heads, backbone networks, feature pyramids, and training strategies.',
+        'Built an empirical webcam inference pipeline in Python and OpenCV to observe real-time runtime behavior.',
+      ],
+      tags: ['Python', 'YOLOv1–v7', 'OpenCV', 'Google Colab'],
+      projectSlug: 'yolo-comparative-study',
+    },
+  ],
 
   education: [
     {
@@ -126,73 +145,113 @@ export const portfolioData: PortfolioData = {
 
   projects: [
     {
-      id: 'yolo-comparative-study',
+      slug: 'yolo-comparative-study',
       title: 'Real-Time Object Detection: A Comparative Study of YOLO Architectures',
       date: 'Apr 2026',
       category: 'AI / Vision',
       featured: true,
       summary:
         'Comparative technical study evaluating the evolution and accuracy-speed trade-offs of YOLOv1 through YOLOv7 architectures for real-time object detection.',
-      highlights: [
+      overview:
+        'Single-stage object detectors have rapidly evolved to balance detection precision with low-latency inference. This study examines how successive YOLO generations (v1 through v7) addressed localization error, small-object recall, and throughput constraints, pairing literature analysis with practical webcam-based validation.',
+      architectureOrApproach: [
+        'Compared core design transitions across generations — grid-based regression, anchor boxes, multi-scale feature pyramids, and re-parameterization blocks.',
+        'Organized experiments and comparative benchmarks in Google Colab notebooks for reproducible evaluation.',
+        'Connected OpenCV video capture directly into inference loops to validate real-time frame processing outside static benchmark datasets.',
+      ],
+      keyHighlights: [
         'Analyzed architectural shifts across single-stage detectors from YOLOv1 to YOLOv7.',
+        'Evaluated practical accuracy-latency trade-offs relevant to constrained real-time deployment.',
         'Implemented real-time webcam inference with OpenCV for empirical validation.',
       ],
       tags: ['Python', 'YOLOv1–v7', 'OpenCV', 'Google Colab'],
-      // TODO: Add your GitHub repo URL, e.g. 'https://github.com/Arshimo0/yolo-comparative-study'
-      repoUrl: undefined,
+      links: {
+        // TODO: Add your GitHub repo URL, e.g. 'https://github.com/Arshimo0/yolo-comparative-study'
+        repo: undefined,
+      },
     },
     {
-      id: 'riscv-simulator',
+      slug: 'riscv-simulator',
       title: 'RISC-V Microarchitecture Simulator',
       date: 'Jun 2025',
       category: 'Systems',
       featured: true,
       summary:
         'Engineered a 32-bit RISC-V (RV32IM) processor simulator featuring an interactive Qt UI for inspecting execution state cycle by cycle.',
-      highlights: [
+      overview:
+        'Understanding processor datapaths is far easier when registers, memory words, and pipeline stages are directly observable. This desktop simulator models a 32-bit RISC-V (RV32IM) architecture with an interactive Qt interface that lets users step through instructions and inspect architectural state at runtime.',
+      architectureOrApproach: [
+        'Separated simulation core logic (instruction decoding, ALU execution, register file, and byte-addressable memory) from the Qt presentation layer.',
+        'Modeled a multi-cycle execution pipeline supporting RV32IM integer and multiplication/division operations.',
+        'Built real-time state bindings in Qt so register updates and memory changes reflect immediately after each cycle.',
+      ],
+      keyHighlights: [
         'Implemented a 32-register file, byte-addressable memory model, and multi-cycle execution pipeline.',
+        'Supported core RV32IM instructions for educational and debugging workflows.',
         'Built a real-time Qt desktop interface to visualize register updates and instruction flow.',
       ],
       tags: ['C++', 'Qt Framework', 'RV32IM', 'Computer Architecture'],
-      // TODO: Add your GitHub repo URL, e.g. 'https://github.com/Arshimo0/riscv-simulator'
-      repoUrl: undefined,
+      links: {
+        // TODO: Add your GitHub repo URL, e.g. 'https://github.com/Arshimo0/riscv-simulator'
+        repo: undefined,
+      },
     },
     {
-      id: 'hak-cloud',
+      slug: 'hak-cloud',
       title: 'HAK Cloud: Autonomous AI Infrastructure Platform',
       date: 'Jan 2026',
       category: 'Architecture',
       featured: false,
       summary:
         'End-to-end systems specification and architectural design for an autonomous AI infrastructure platform focused on cost optimization.',
-      highlights: [
-        'Authored Software Requirements Specification (SRS), user stories, and Use Case, Activity, and Component UML diagrams.',
+      overview:
+        'AI workloads frequently suffer from underutilized GPU capacity and unpredictable infrastructure spend. HAK Cloud defines the requirements, workflows, and component architecture for an autonomous platform aimed at orchestrating and cost-optimizing cloud AI workloads.',
+      architectureOrApproach: [
+        'Captured functional and non-functional constraints in a structured Software Requirements Specification (SRS) and prioritized user stories.',
+        'Modeled end-to-end system interactions using Use Case, Activity, and Component UML diagrams.',
+        'Aligned architecture milestones with Agile iteration planning and DevOps operational practices.',
+      ],
+      keyHighlights: [
+        'Authored SRS documentation, user stories, and Use Case, Activity, and Component UML diagrams.',
         'Structured delivery around Agile and DevOps practices for scalable infrastructure cost management.',
+        'Designed clear component boundaries separating scheduling, monitoring, and billing optimization.',
       ],
       tags: ['System Architecture', 'UML', 'SRS', 'Agile / DevOps'],
-      // TODO: Add your GitHub repo URL or documentation link when available
-      repoUrl: undefined,
+      links: {
+        // TODO: Add your GitHub repo URL or documentation link when available
+        repo: undefined,
+      },
     },
     {
-      id: 'enigma-xor-cipher',
+      slug: 'enigma-xor-cipher',
       title: 'Enigma / XOR Cipher Web Tool',
       date: 'Sep 2025',
       category: 'Security',
       featured: false,
       summary:
         'Containerized full-stack web application implementing a custom symmetric XOR cipher for educational encryption and decryption workflows.',
-      highlights: [
+      overview:
+        'An educational cryptography web tool demonstrating symmetric encryption concepts through a custom XOR-based cipher pipeline, exposed via a lightweight web interface and packaged for deterministic local setup with Docker.',
+      architectureOrApproach: [
+        'Implemented the symmetric XOR cipher routine in Python inside a modular Flask backend.',
+        'Built a straightforward request/response workflow for encoding and decoding inputs interactively.',
+        'Containerized the entire application with Docker for repeatable execution across environments.',
+      ],
+      keyHighlights: [
         'Designed a Flask web backend and custom symmetric XOR cipher logic.',
         'Packaged the application with Docker for reproducible local deployment.',
+        'Kept the interface focused on clear educational exploration of symmetric encryption.',
       ],
       tags: ['Python', 'Flask', 'Docker', 'Cryptography'],
-      // TODO: Add your GitHub repo URL, e.g. 'https://github.com/Arshimo0/enigma-xor-cipher'
-      repoUrl: undefined,
+      links: {
+        // TODO: Add your GitHub repo URL, e.g. 'https://github.com/Arshimo0/enigma-xor-cipher'
+        repo: undefined,
+      },
     },
     /*
      * TODO: B.Sc. Thesis Template — uncomment and fill in once ready:
      * {
-     *   id: 'bsc-thesis',
+     *   slug: 'bsc-thesis',
      *   title: 'B.Sc. Thesis: [Your Thesis Title]',
      *   date: 'Expected May 2027',
      *   category: 'AI / Vision',
@@ -200,13 +259,21 @@ export const portfolioData: PortfolioData = {
      *   isThesis: true,
      *   summary:
      *     'Brief 1–2 sentence overview of the research problem, methodology, and expected contribution.',
-     *   highlights: [
+     *   overview:
+     *     'Expanded problem statement, motivation, and research context.',
+     *   architectureOrApproach: [
+     *     'Methodology, model architecture, or experimental pipeline step 1.',
+     *     'Evaluation protocol, datasets, and baseline comparisons.',
+     *   ],
+     *   keyHighlights: [
      *     'Supervisor: Dr. [Advisor Name], Department of Electrical & Computer Engineering, IUT.',
      *     'Key methodology / dataset / evaluation metric.',
      *   ],
      *   tags: ['Python', 'PyTorch', 'Computer Vision'],
-     *   repoUrl: 'https://github.com/Arshimo0/bsc-thesis',
-     *   demoUrl: undefined, // Paper, preprint, or slides PDF URL
+     *   links: {
+     *     repo: 'https://github.com/Arshimo0/bsc-thesis',
+     *     demo: undefined, // Paper, preprint, or slides URL
+     *   },
      * },
      */
   ],
@@ -235,6 +302,19 @@ export const portfolioData: PortfolioData = {
     {
       category: 'Frameworks & Databases',
       skills: ['Flask', 'Qt Framework', 'SQL Server', 'Relational DB Design'],
+    },
+  ],
+
+  // TODO: Update English proficiency level and add official test score (e.g. IELTS/TOEFL) when available.
+  languages: [
+    {
+      name: 'Persian',
+      proficiency: 'Native',
+    },
+    {
+      name: 'English',
+      proficiency: 'Academic / Professional',
+      note: 'Technical reading, writing, and academic coursework',
     },
   ],
 };
