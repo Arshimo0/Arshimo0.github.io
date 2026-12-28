@@ -114,6 +114,7 @@ export interface LanguageEntry {
 export interface PortfolioData {
   personal: PersonalInfo;
   navItems: NavItem[];
+  aboutParagraphs: string[];
   research: ResearchSectionData;
   researchExperience: ResearchExperienceItem[];
   education: EducationEntry[];

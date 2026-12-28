@@ -35,6 +35,13 @@ export const portfolioData: PortfolioData = {
     { label: 'Experience', to: '/experience' },
   ],
 
+  aboutParagraphs: [
+    "I am a Computer Engineering undergraduate at Isfahan University of Technology (Top 20% of my cohort), currently preparing for Master's programs in Artificial Intelligence and Software Engineering.",
+    'My work sits at the intersection of computer vision, deep learning, and systems-level software engineering. I enjoy building efficient, real-time visual models while keeping the underlying architecture, performance, and reliability in view.',
+    // TODO: Replace this placeholder with a short personal interest or hobby, or remove this line.
+    'Outside of coursework and research, I enjoy [add a short personal interest or hobby here, or remove this paragraph].',
+  ],
+
   // TODO: Refine your research overview and specific sub-topics as you finalize
   // target MSc labs, supervisors, and your B.Sc. thesis direction.
   research: {
