@@ -14,6 +14,9 @@ export const portfolioData: PortfolioData = {
     statusNote: 'B.Sc. Candidate · Expected May 2027',
     summary:
       'Computer Engineering undergraduate at Isfahan University of Technology (Top 20% of cohort) focused on efficient real-time computer vision and reliable systems-level software engineering.',
+    // Place your profile photo at `public/profile.jpg` (falls back to initials if missing)
+    avatarUrl: '/profile.jpg',
+    avatarAlt: 'Portrait of Arshia Mosayebi',
     links: {
       email: 'arshi.mosi@gmail.com',
       github: 'https://github.com/Arshimo0',

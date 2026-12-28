@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowDownRight, FileDown, Mail, MapPin } from 'lucide-react';
 import { Container } from '@/components/layout';
 import { GitHubIcon, LinkedInIcon } from '@/components/ui/SocialIcons';
@@ -6,6 +7,10 @@ import { portfolioData } from '@/data/portfolio';
 export function HeroSection() {
   const { personal, education } = portfolioData;
   const primaryEducation = education[0];
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null);
+
+  const showAvatar = Boolean(personal.avatarUrl) && failedAvatarUrl !== personal.avatarUrl;
+  const avatarLabel = personal.avatarAlt ?? `Portrait of ${personal.name}`;
 
   return (
     <section aria-label="Introduction" className="py-16 sm:py-24">
@@ -13,24 +18,51 @@ export function HeroSection() {
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
           {/* Primary introduction */}
           <div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-text-muted">
-              <span>{personal.statusNote}</span>
-              <span className="hidden sm:inline" aria-hidden="true">
-                ·
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                {personal.location}
-              </span>
+            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-border bg-bg-subtle sm:h-28 sm:w-28">
+                {showAvatar ? (
+                  <img
+                    src={personal.avatarUrl}
+                    alt={avatarLabel}
+                    width={112}
+                    height={112}
+                    loading="eager"
+                    decoding="async"
+                    onError={() => setFailedAvatarUrl(personal.avatarUrl ?? null)}
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <div
+                    role="img"
+                    aria-label={avatarLabel}
+                    className="flex h-full w-full items-center justify-center font-mono text-2xl font-semibold tracking-tight text-text-secondary select-none sm:text-3xl"
+                  >
+                    {personal.initials}
+                  </div>
+                )}
+              </div>
+
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-text-muted">
+                  <span>{personal.statusNote}</span>
+                  <span className="hidden sm:inline" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    {personal.location}
+                  </span>
+                </div>
+
+                <h1 className="mt-3 text-4xl font-semibold tracking-tight text-text sm:text-5xl">
+                  {personal.name}
+                </h1>
+
+                <p className="mt-2.5 text-lg font-medium tracking-tight text-text-secondary sm:text-xl">
+                  {personal.role}
+                </p>
+              </div>
             </div>
-
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-text sm:text-5xl">
-              {personal.name}
-            </h1>
-
-            <p className="mt-3 text-lg font-medium tracking-tight text-text-secondary sm:text-xl">
-              {personal.role}
-            </p>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-text-secondary">
               {personal.summary}

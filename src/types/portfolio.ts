@@ -17,6 +17,8 @@ export interface PersonalInfo {
   location: string;
   statusNote: string;
   summary: string;
+  avatarUrl?: string;
+  avatarAlt?: string;
   links: SocialLinks;
 }
 
