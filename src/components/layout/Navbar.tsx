@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { FileDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
+import { useActiveSection } from '@/hooks/useActiveSection';
 import { useTheme } from '@/hooks/useTheme';
 import { Container } from './Container';
 
+const SECTION_IDS = portfolioData.navItems.map((item) => item.href.slice(1));
+
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
+  const activeSection = useActiveSection(SECTION_IDS);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { personal, navItems } = portfolioData;
@@ -42,15 +46,23 @@ export function Navbar() {
 
         {/* Desktop navigation */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-md px-3 py-1.5 text-sm font-medium text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = activeSection === item.href.slice(1);
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? 'location' : undefined}
+                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-bg-subtle text-text'
+                    : 'text-text-secondary hover:bg-bg-subtle hover:text-text'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
 
           <span className="mx-2 h-4 w-px bg-border" aria-hidden="true" />
 
@@ -119,16 +131,24 @@ export function Navbar() {
           className="border-t border-border bg-bg md:hidden"
         >
           <Container className="flex flex-col gap-1 py-4">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-bg-subtle hover:text-text"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-bg-subtle text-text'
+                      : 'text-text-secondary hover:bg-bg-subtle hover:text-text'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <a
               href={personal.links.cvUrl}
               download
